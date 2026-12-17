@@ -1,0 +1,1383 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Velon Home — Architectural Smart Living</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-elev: #13171d;
+    --bg-card: rgba(22, 27, 34, 0.78);
+    --bg-card-hover: rgba(30, 36, 46, 0.9);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f3f5f8;
+    --text-muted: #9aa4b2;
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --teal: #2dd4bf;
+    --cool: #38bdf8;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f3f5f8;
+    --bg-elev: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.86);
+    --bg-card-hover: #ffffff;
+    --border: rgba(15, 23, 42, 0.09);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #d97706;
+    --accent-soft: rgba(217, 119, 6, 0.12);
+    --teal: #0d9488;
+    --cool: #0284c7;
+    --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.3s ease, color 0.3s ease;
+    padding-bottom: 110px;
+  }
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+  header.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .brand-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: #000000;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    padding: 8px;
+  }
+  .brand-title {
+    font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    background: linear-gradient(135deg, var(--text) 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(12px);
+    transition: all 0.2s ease;
+  }
+  .pill-link {
+    cursor: pointer;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .pill-link:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+  .time-pill {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .hvac-pill {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .hvac-pill:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .hvac-pill[data-mode="Heat"] {
+    border-color: rgba(245, 158, 11, 0.5);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .hvac-pill[data-mode="Cool"] {
+    border-color: rgba(56, 189, 248, 0.5);
+    color: var(--cool);
+    background: rgba(56, 189, 248, 0.14);
+  }
+  .hvac-pill[data-mode="Auto"] {
+    border-color: rgba(45, 212, 191, 0.45);
+    color: var(--teal);
+    background: rgba(45, 212, 191, 0.12);
+  }
+  .hvac-pill[data-mode="Eco"] {
+    border-color: rgba(74, 222, 128, 0.45);
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+  }
+  .hvac-pill[data-mode="Off"] {
+    color: var(--text-muted);
+    opacity: 0.78;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 10px var(--teal);
+  }
+  .hero-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+    background: #080a0d;
+  }
+  .hero-overlay {
+    position: absolute;
+    bottom: 18px;
+    left: 20px;
+    background: rgba(11, 13, 16, 0.74);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 16px;
+    border-radius: 14px;
+    color: #f3f5f8;
+  }
+  .hero-overlay strong { display: block; font-size: 0.95rem; }
+  .hero-overlay span { font-size: 0.78rem; color: #9aa4b2; }
+  .scenes-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .scene-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 16px 18px;
+    border-radius: 18px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .scene-btn:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+  .scene-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .scene-btn strong { font-size: 1rem; font-weight: 600; }
+  .scene-btn span { font-size: 0.8rem; color: var(--text-muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .card.highlight-pulse {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+  }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+  .span-8 { grid-column: span 8; }
+  .span-12 { grid-column: span 12; }
+  @media (max-width: 960px) {
+    .span-4, .span-6, .span-8 { grid-column: span 12; }
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .card-title { font-size: 1.08rem; font-weight: 600; }
+  .card-sub { font-size: 0.82rem; color: var(--text-muted); }
+  .climate-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+  }
+  .temp-value {
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .temp-controls { display: flex; gap: 10px; }
+  .circle-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .circle-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .hvac-modes-bar {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .mode-chip {
+    flex: 1;
+    min-width: 54px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-chip:hover { border-color: var(--accent); color: var(--text); }
+  .mode-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .slider-group { display: flex; flex-direction: column; gap: 14px; }
+  .slider-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .lock-list { display: flex; flex-direction: column; gap: 12px; }
+  .lock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+  }
+  .toggle-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle-pill.locked { color: var(--teal); border-color: rgba(45, 212, 191, 0.35); }
+  .toggle-pill.unlocked { color: var(--accent); border-color: rgba(245, 158, 11, 0.45); }
+  .cam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .cam-box {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 9;
+    background: #07090c;
+    cursor: pointer;
+  }
+  .cam-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: filter 0.25s ease;
+  }
+  .cam-box.night svg { filter: grayscale(0.9) brightness(0.65) contrast(1.25); }
+  .cam-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    backdrop-filter: blur(6px);
+  }
+  .rec-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+  }
+
+  /* Deep Dive Weather & Solar Styles */
+  .section-divider {
+    margin: 34px 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-divider h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .weather-hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .metric-tile {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .metric-tile span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .metric-tile strong {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .chart-shell {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px 10px;
+    margin-bottom: 16px;
+  }
+  .chart-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 700px) {
+    .week-strip { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  }
+  .day-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .day-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .day-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .day-card .d-name { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+  .day-card .d-icon { font-size: 1.15rem; margin: 4px 0; }
+  .day-card .d-hi { font-size: 0.88rem; font-weight: 700; color: var(--accent); }
+  .day-card .d-lo { font-size: 0.75rem; color: var(--text-muted); }
+  .day-detail-banner {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .solar-mode-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .solar-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .solar-btn:hover { border-color: var(--teal); color: var(--text); }
+  .solar-btn.active {
+    border-color: var(--teal);
+    background: rgba(45, 212, 191, 0.15);
+    color: var(--teal);
+  }
+  .solar-bars {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    align-items: end;
+    gap: 8px;
+    height: 120px;
+    padding-top: 12px;
+  }
+  .s-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .s-bar-fill {
+    width: 100%;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, var(--teal), rgba(45, 212, 191, 0.35));
+    transition: height 0.3s ease;
+  }
+  .s-bar-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .dock {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    z-index: 999;
+  }
+  .dock-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .dock-btn:hover { border-color: var(--accent); }
+  .dock-btn.active {
+    background: var(--accent);
+    color: #0b0d10;
+    border-color: var(--accent);
+  }
+  #screenBorderGlow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    box-shadow: inset 0 0 20px 3px rgba(245, 158, 11, 0.48), inset 0 0 48px 7px rgba(245, 158, 11, 0.18);
+    transition: opacity 0.25s ease, box-shadow 0.08s linear;
+  }
+  .glow-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .glow-popover {
+    position: fixed;
+    bottom: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 315px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .glow-popover.open { display: flex; }
+  .glow-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .glow-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .glow-slider-line {
+    display: grid;
+    grid-template-columns: 62px 1fr 36px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .glow-rgb-line {
+    display: grid;
+    grid-template-columns: 18px 1fr 36px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  input[type="color"].glow-wheel {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="54" height="54" fill="none">
+            <path d="M18 24 L50 82 L82 24" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35 24 L50 52 L65 24" stroke="#f3f5f8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">Velon Home</h1>
+      </div>
+      <div class="status-pills">
+        <span class="pill time-pill" id="liveClockPill">--:-- -- • ---</span>
+        <span class="pill"><span class="dot"></span> All Systems Online</span>
+        <button type="button" class="pill pill-link" id="weatherPill" onclick="jumpToSection('weatherSection')" title="Jump to Penrith Public School forecast">
+          Penrith Public School (High St) • 31°C • Cloudy
+        </button>
+        <button type="button" class="pill pill-link" id="powerPill" onclick="jumpToSection('solarSection')" title="Jump to Solar &amp; Microgrid Telemetry">
+          Solar + Grid • 4.8 kW
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-wrap">
+      <svg viewBox="0 0 1400 540" width="100%" height="auto" style="display:block; max-height:540px;" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d131f"/>
+            <stop offset="55%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#452715"/>
+          </linearGradient>
+          <linearGradient id="glassGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#b45309" stop-opacity="0.75"/>
+          </linearGradient>
+          <linearGradient id="poolGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#2dd4bf"/>
+          </linearGradient>
+        </defs>
+        <rect width="1400" height="540" fill="url(#skyGrad)"/>
+        <circle cx="1120" cy="145" r="58" fill="#f59e0b" opacity="0.22"/>
+        <circle cx="1120" cy="145" r="36" fill="#fbbf24" opacity="0.35"/>
+        <path d="M0 430 Q360 395 760 420 T1400 400 L1400 540 L0 540 Z" fill="#090c10"/>
+        <rect x="360" y="185" width="680" height="18" rx="4" fill="#e2e8f0"/>
+        <rect x="405" y="203" width="590" height="115" fill="url(#glassGlow)"/>
+        <line x1="550" y1="203" x2="550" y2="318" stroke="#1e293b" stroke-width="6"/>
+        <line x1="700" y1="203" x2="700" y2="318" stroke="#1e293b" stroke-width="6"/>
+        <line x1="850" y1="203" x2="850" y2="318" stroke="#1e293b" stroke-width="6"/>
+        <rect x="330" y="318" width="740" height="20" rx="4" fill="#cbd5e1"/>
+        <rect x="460" y="338" width="440" height="82" fill="url(#glassGlow)" opacity="0.82"/>
+        <rect x="520" y="420" width="480" height="14" rx="4" fill="url(#poolGrad)"/>
+      </svg>
+      <div class="hero-overlay">
+        <strong>Cantilever Architectural Residence</strong>
+        <span>High St Precinct • Penrith, NSW • Ambient Audio Ready</span>
+      </div>
+    </div>
+
+    <div class="scenes-row" id="scenesRow">
+      <button type="button" class="scene-btn active" data-scene="sunset" onclick="applyScene('sunset', this)">
+        <strong>Golden Hour</strong>
+        <span>Warm glazing • 21°C</span>
+      </button>
+      <button type="button" class="scene-btn" data-scene="night" onclick="applyScene('night', this)">
+        <strong>Night Sanctuary</strong>
+        <span>Perimeter locked • 19°C</span>
+      </button>
+      <button type="button" class="scene-btn" data-scene="focus" onclick="applyScene('focus', this)">
+        <strong>Studio Focus</strong>
+        <span>Full task light • 20°C</span>
+      </button>
+      <button type="button" class="scene-btn" data-scene="away" onclick="applyScene('away', this)">
+        <strong>Away Eco</strong>
+        <span>Eco HVAC • Armed</span>
+      </button>
+    </div>
+
+    <div class="grid">
+      <section class="card span-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Climate Control</div>
+            <div class="card-sub">Cantilever Main Lounge</div>
+          </div>
+          <button type="button" class="pill hvac-pill" id="hvacMode" data-mode="Auto" onclick="cycleHvacMode()" title="Click to switch AC mode">Heat / Auto</button>
+        </div>
+        <div class="climate-display">
+          <div class="temp-value"><span id="tempVal">21</span>°C</div>
+          <div class="temp-controls">
+            <button type="button" class="circle-btn" onclick="changeTemp(-1)" aria-label="Decrease temperature">−</button>
+            <button type="button" class="circle-btn" onclick="changeTemp(1)" aria-label="Increase temperature">+</button>
+          </div>
+        </div>
+        <div class="hvac-modes-bar" role="group" aria-label="AC Operating Mode">
+          <button type="button" class="mode-chip active" data-m="Auto" onclick="setHvacMode('Auto')">Auto</button>
+          <button type="button" class="mode-chip" data-m="Heat" onclick="setHvacMode('Heat')">Heat</button>
+          <button type="button" class="mode-chip" data-m="Cool" onclick="setHvacMode('Cool')">Cool</button>
+          <button type="button" class="mode-chip" data-m="Eco" onclick="setHvacMode('Eco')">Eco</button>
+          <button type="button" class="mode-chip" data-m="Off" onclick="setHvacMode('Off')">Off</button>
+        </div>
+        <div class="card-sub" id="hvacStatusText">Heat / Auto active • Humidity 51% • AQI 14</div>
+      </section>
+
+      <section class="card span-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Architectural Lighting</div>
+            <div class="card-sub">Warm 2700K Dimming</div>
+          </div>
+          <span class="pill" id="lightSummary">78% Avg</span>
+        </div>
+        <div class="slider-group">
+          <div class="slider-item">
+            <label><span>Upper Pavilion</span><span id="l1Val">85%</span></label>
+            <input type="range" id="l1" min="0" max="100" value="85" oninput="updateLights()" />
+          </div>
+          <div class="slider-item">
+            <label><span>Mid Gallery</span><span id="l2Val">75%</span></label>
+            <input type="range" id="l2" min="0" max="100" value="75" oninput="updateLights()" />
+          </div>
+          <div class="slider-item">
+            <label><span>Cantilever Deck</span><span id="l3Val">74%</span></label>
+            <input type="range" id="l3" min="0" max="100" value="74" oninput="updateLights()" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-4">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Access &amp; Perimeter</div>
+            <div class="card-sub">Biometric &amp; Smart Locks</div>
+          </div>
+          <span class="pill" id="securityState">Armed Home</span>
+        </div>
+        <div class="lock-list">
+          <div class="lock-row">
+            <span>High St North Entry</span>
+            <button type="button" class="toggle-pill locked" onclick="toggleLock(this)">Locked</button>
+          </div>
+          <div class="lock-row">
+            <span>Lower Terrace Glass</span>
+            <button type="button" class="toggle-pill locked" onclick="toggleLock(this)">Locked</button>
+          </div>
+          <div class="lock-row">
+            <span>Sub-level Garage</span>
+            <button type="button" class="toggle-pill locked" onclick="toggleLock(this)">Locked</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Live 4K Security Feeds</div>
+            <div class="card-sub">Click any feed to toggle Night Vision IR</div>
+          </div>
+          <span class="pill">4K HDR • 60 FPS</span>
+        </div>
+        <div class="cam-grid">
+          <div class="cam-box" onclick="this.classList.toggle('night')">
+            <svg viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#101826"/>
+              <rect x="40" y="210" width="560" height="90" rx="8" fill="#0ea5e9" opacity="0.45"/>
+              <rect x="70" y="70" width="500" height="120" rx="6" fill="#1e293b"/>
+              <rect x="100" y="90" width="180" height="80" fill="#f59e0b" opacity="0.5"/>
+              <rect x="320" y="90" width="210" height="80" fill="#f59e0b" opacity="0.35"/>
+            </svg>
+            <div class="cam-badge"><span class="rec-dot"></span> CAM 01 • Poolside</div>
+          </div>
+          <div class="cam-box" onclick="this.classList.toggle('night')">
+            <svg viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#0f172a"/>
+              <rect x="210" y="55" width="220" height="250" rx="6" fill="#334155"/>
+              <rect x="235" y="75" width="170" height="210" fill="#d97706" opacity="0.4"/>
+              <circle cx="385" cy="185" r="6" fill="#f8fafc"/>
+            </svg>
+            <div class="cam-badge"><span class="rec-dot"></span> CAM 02 • Front Door</div>
+          </div>
+          <div class="cam-box" onclick="this.classList.toggle('night')">
+            <svg viewBox="0 0 640 360">
+              <rect width="640" height="360" fill="#0c141d"/>
+              <rect x="60" y="230" width="520" height="80" fill="#1e293b"/>
+              <circle cx="190" cy="195" r="45" fill="#14b8a6" opacity="0.3"/>
+              <circle cx="450" cy="185" r="55" fill="#14b8a6" opacity="0.25"/>
+              <rect x="260" y="105" width="120" height="125" fill="#fbbf24" opacity="0.35"/>
+            </svg>
+            <div class="cam-badge"><span class="rec-dot"></span> CAM 03 • Courtyard</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- In-Depth Telemetry Sections Linked from Top Pills -->
+    <div class="section-divider">
+      <h2>Local Microclimate &amp; Microgrid Telemetry</h2>
+      <span class="card-sub" id="weatherSyncStatus">Auto-rolling 7-day forecast for Penrith Public School (High St)</span>
+    </div>
+
+    <div class="grid">
+      <!-- Weather Deep Dive: Penrith Public School, Cnr High St & Doonmore St -->
+      <section class="card span-6" id="weatherSection">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Penrith Public School, High St — Weather</div>
+            <div class="card-sub">Cnr High St &amp; Doonmore St, 158–240 High St, Penrith NSW</div>
+          </div>
+          <span class="pill" id="weatherSummaryBadge" style="color: var(--accent); border-color: rgba(245,158,11,0.4);">31°C • Feels 33°C</span>
+        </div>
+
+        <div class="weather-hero-metrics">
+          <div class="metric-tile">
+            <span>Condition</span>
+            <strong id="wCondVal">Cloudy</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Humidity</span>
+            <strong id="wHumVal">51%</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Wind</span>
+            <strong id="wWindVal">14 km/h E</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Rain Chance</span>
+            <strong id="wRainVal">10%</strong>
+          </div>
+        </div>
+
+        <div class="chart-shell">
+          <div class="chart-caption">
+            <span>Rolling 7-Day Temperature Trajectory (°C High / Low)</span>
+            <span id="peakTempBadge">Peak: 39°C Sun</span>
+          </div>
+          <svg id="weatherTrajectorySvg" viewBox="0 0 600 135" width="100%" height="135" aria-label="7 Day Temperature Graph"></svg>
+        </div>
+
+        <div class="week-strip" id="weekStrip"></div>
+        <div class="day-detail-banner" id="dayDetailBanner"></div>
+      </section>
+
+      <!-- Solar + Grid Deep Dive -->
+      <section class="card span-6" id="solarSection">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Solar Array &amp; Microgrid Telemetry</div>
+            <div class="card-sub">9.6 kW Rooftop Bifacial Array • 13.5 kWh Home Battery</div>
+          </div>
+          <span class="pill" id="solarLiveBadge" style="color: var(--teal); border-color: rgba(45,212,191,0.4);">4.8 kW Active</span>
+        </div>
+
+        <div class="solar-mode-row" role="group" aria-label="Power Routing Mode">
+          <button type="button" class="solar-btn active" onclick="setSolarMode('Solar + Grid', '4.8 kW', '86%', '0.6 kW Grid Draw', this)">Solar + Grid</button>
+          <button type="button" class="solar-btn" onclick="setSolarMode('100% Solar', '4.2 kW', '88%', '0.0 kW Grid Draw', this)">100% Solar</button>
+          <button type="button" class="solar-btn" onclick="setSolarMode('Battery Reserve', '3.1 kW', '92%', 'Discharging 1.4 kW', this)">Battery Reserve</button>
+          <button type="button" class="solar-btn" onclick="setSolarMode('Grid Export', '6.4 kW', '95%', 'Exporting 2.2 kW', this)">Grid Export</button>
+        </div>
+
+        <div class="weather-hero-metrics">
+          <div class="metric-tile">
+            <span>Solar Output</span>
+            <strong id="solarOutputVal">4.2 kW</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Battery Charge</span>
+            <strong id="batteryVal">86%</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Grid Flow</span>
+            <strong id="gridFlowVal">0.6 kW Draw</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Today's Yield</span>
+            <strong>28.4 kWh</strong>
+          </div>
+        </div>
+
+        <div class="chart-shell">
+          <div class="chart-caption">
+            <span>Hourly Solar Generation Curve (kW)</span>
+            <span>Peak Efficiency: 94%</span>
+          </div>
+          <div class="solar-bars">
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:22%"></div><span class="s-bar-label">08h</span></div>
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:48%"></div><span class="s-bar-label">10h</span></div>
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:82%"></div><span class="s-bar-label">12h</span></div>
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:95%"></div><span class="s-bar-label">14h</span></div>
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:68%"></div><span class="s-bar-label">16h</span></div>
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:36%"></div><span class="s-bar-label">18h</span></div>
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:10%"></div><span class="s-bar-label">20h</span></div>
+            <div class="s-bar-col"><div class="s-bar-fill" style="height:4%"></div><span class="s-bar-label">22h</span></div>
+          </div>
+        </div>
+
+        <div class="day-detail-banner">
+          <span><strong>Self-Sufficiency:</strong> 89% powered by rooftop solar today</span>
+          <span>Est. Daily Savings: $8.40 AUD</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <audio id="bgMusicPlayer" src="c418_aria_math.mp3" loop preload="auto"></audio>
+
+  <div class="dock">
+    <button type="button" class="dock-btn" id="themeToggleBtn" onclick="toggleTheme()">
+      <span id="themeIcon">☀️</span> <span id="themeLabel">Light Mode</span>
+    </button>
+    <button type="button" class="dock-btn" id="musicToggleBtn" onclick="toggleMusic()">
+      <span id="musicIcon">🎵</span> <span id="musicLabel">Music Off</span>
+    </button>
+      <button type="button" class="dock-btn" id="borderGlowBtn" onclick="toggleGlowPopover()">
+      <span>Border Glow</span>
+      <span class="glow-swatch" id="glowColorCircle"></span>
+    </button>
+  </div>
+
+<script>
+  function updateLiveClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const dateStr = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    document.getElementById('liveClockPill').textContent = timeStr + ' • ' + dateStr;
+  }
+  updateLiveClock();
+  setInterval(updateLiveClock, 1000);
+
+  function jumpToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('highlight-pulse');
+    setTimeout(() => el.classList.remove('highlight-pulse'), 1400);
+  }
+
+  // Fallback Penrith Public School (High St) 7-day data if offline
+  let activeWeek = [
+    { day: 'Sat', date: 'Sat 12 Dec', icon: '☁️', hi: 31, lo: 21, cond: 'Cloudy', rain: '10%', hum: '69%', wind: '14 km/h SE', uv: 5 },
+    { day: 'Sun', date: 'Sun 13 Dec', icon: '☀️', hi: 39, lo: 21, cond: 'Mostly Sunny', rain: '20%', hum: '62%', wind: '16 km/h N', uv: 10 },
+    { day: 'Mon', date: 'Mon 14 Dec', icon: '⛈️', hi: 34, lo: 21, cond: 'Scattered Storms', rain: '75%', hum: '64%', wind: '13 km/h E', uv: 6 },
+    { day: 'Tue', date: 'Tue 15 Dec', icon: '🌦️', hi: 35, lo: 21, cond: 'Light Rain', rain: '50%', hum: '68%', wind: '19 km/h SE', uv: 8 },
+    { day: 'Wed', date: 'Wed 16 Dec', icon: '☁️', hi: 25, lo: 20, cond: 'Cloudy', rain: '15%', hum: '72%', wind: '14 km/h SE', uv: 3 },
+    { day: 'Thu', date: 'Thu 17 Dec', icon: '⛅', hi: 31, lo: 19, cond: 'Mostly Cloudy', rain: '10%', hum: '69%', wind: '16 km/h NE', uv: 5 },
+    { day: 'Fri', date: 'Fri 18 Dec', icon: '☁️', hi: 23, lo: 19, cond: 'Cloudy', rain: '10%', hum: '73%', wind: '16 km/h S', uv: 3 }
+  ];
+
+  function wmoToInfo(code) {
+    if (code === 0) return { icon: '☀️', cond: 'Clear Sky' };
+    if (code <= 2) return { icon: '⛅', cond: 'Partly Cloudy' };
+    if (code === 3) return { icon: '☁️', cond: 'Overcast' };
+    if (code >= 45 && code <= 48) return { icon: '🌫️', cond: 'Morning Fog' };
+    if (code >= 51 && code <= 67) return { icon: '🌦️', cond: 'Light Rain' };
+    if (code >= 80 && code <= 82) return { icon: '🌧️', cond: 'Rain Showers' };
+    if (code >= 95) return { icon: '⛈️', cond: 'Thunderstorms' };
+    return { icon: '⛅', cond: 'Mild & Breezy' };
+  }
+
+  function degToCompass(deg) {
+    const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return dirs[Math.round(deg / 45) % 8];
+  }
+
+  function renderWeatherGraphAndCards(weekData) {
+    activeWeek = weekData;
+    const svg = document.getElementById('weatherTrajectorySvg');
+    const xs = [45, 130, 215, 300, 385, 470, 555];
+    const allTemps = weekData.flatMap(d => [d.hi, d.lo]);
+    const maxT = Math.max(...allTemps, 35) + 2;
+    const minT = Math.min(...allTemps, 15) - 2;
+    const toY = t => Math.round(104 - ((t - minT) / (maxT - minT)) * 82);
+
+    const hiPts = weekData.map((d, i) => `${xs[i]},${toY(d.hi)}`).join(' ');
+    const loPts = weekData.map((d, i) => `${xs[i]},${toY(d.lo)}`).join(' ');
+    const areaD = `M ${xs[0]} ${toY(weekData[0].hi)} ` +
+      weekData.slice(1).map((d, i) => `L ${xs[i + 1]} ${toY(d.hi)}`).join(' ') +
+      ` L ${xs[6]} 115 L ${xs[0]} 115 Z`;
+
+    let peakDay = weekData[0];
+    weekData.forEach(d => { if (d.hi > peakDay.hi) peakDay = d; });
+    document.getElementById('peakTempBadge').textContent = `Peak: ${peakDay.hi}°C ${peakDay.day}`;
+
+    const circlesAndLabels = weekData.map((d, i) => {
+      const y = toY(d.hi);
+      return `<circle cx="${xs[i]}" cy="${y}" r="4.5" fill="#f59e0b"/><text x="${xs[i]}" y="${y - 9}">${d.hi}°</text>`;
+    }).join('');
+
+    const dayLabels = weekData.map((d, i) => `<text x="${xs[i]}" y="128">${d.day}</text>`).join('');
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="tempArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <line x1="30" y1="25" x2="570" y2="25" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4"/>
+      <line x1="30" y1="65" x2="570" y2="65" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4"/>
+      <line x1="30" y1="105" x2="570" y2="105" stroke="rgba(255,255,255,0.07)" stroke-dasharray="4 4"/>
+      <path d="${areaD}" fill="url(#tempArea)"/>
+      <polyline fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${hiPts}"/>
+      <polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" points="${loPts}"/>
+      <g fill="#f3f5f8" font-size="11" font-weight="700" text-anchor="middle">${circlesAndLabels}</g>
+      <g fill="#9aa4b2" font-size="10" text-anchor="middle">${dayLabels}</g>
+    `;
+
+    const strip = document.getElementById('weekStrip');
+    strip.innerHTML = weekData.map((d, i) => `
+      <div class="day-card ${i === 0 ? 'selected' : ''}" onclick="selectForecastDay(${i}, this)">
+        <div class="d-name">${d.day}</div>
+        <div class="d-icon">${d.icon}</div>
+        <div class="d-hi">${d.hi}°</div>
+        <div class="d-lo">${d.lo}°</div>
+      </div>
+    `).join('');
+
+    selectForecastDay(0, strip.children[0]);
+  }
+
+  function selectForecastDay(idx, el) {
+    document.querySelectorAll('.day-card').forEach(c => c.classList.remove('selected'));
+    if (el) el.classList.add('selected');
+    const d = activeWeek[idx];
+    document.getElementById('dayDetailBanner').innerHTML = `
+      <span><strong>${d.date}:</strong> ${d.cond} • Rain chance ${d.rain} • Humidity ${d.hum}</span>
+      <span>Wind: ${d.wind} • UV Index: ${d.uv}</span>
+    `;
+  }
+
+  // Live automatic weekly rollover for Penrith Public School (Cnr High St & Doonmore St: -33.7540, 150.7010)
+  async function loadLivePenrithWeather() {
+    renderWeatherGraphAndCards(activeWeek);
+    try {
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=-33.7540&longitude=150.7010' +
+        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max,wind_direction_10m_dominant' +
+        '&timezone=Australia%2FSydney&forecast_days=7';
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      const curTemp = Math.round(data.current.temperature_2m);
+      const curFeels = Math.round(data.current.apparent_temperature);
+      const curHum = Math.round(data.current.relative_humidity_2m);
+      const curWind = Math.round(data.current.wind_speed_10m);
+      const curDir = degToCompass(data.current.wind_direction_10m);
+      const curInfo = wmoToInfo(data.current.weather_code);
+      const todayRain = data.daily.precipitation_probability_max[0] ?? 10;
+
+      document.getElementById('weatherPill').textContent = `Penrith Public School (High St) • ${curTemp}°C • ${curInfo.cond}`;
+      document.getElementById('weatherSummaryBadge').textContent = `${curTemp}°C • Feels ${curFeels}°C`;
+      document.getElementById('wCondVal').textContent = curInfo.cond;
+      document.getElementById('wHumVal').textContent = `${curHum}%`;
+      document.getElementById('wWindVal').textContent = `${curWind} km/h ${curDir}`;
+      document.getElementById('wRainVal').textContent = `${todayRain}%`;
+      document.getElementById('weatherSyncStatus').textContent = 'Live auto-rolling 7-day forecast • Penrith Public School (High St)';
+
+      const rolledWeek = data.daily.time.map((isoDate, i) => {
+        const dt = new Date(isoDate + 'T12:00:00');
+        const dayShort = dt.toLocaleDateString('en-AU', { weekday: 'short' });
+        const dateFull = dt.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
+        const info = wmoToInfo(data.daily.weather_code[i]);
+        return {
+          day: dayShort,
+          date: dateFull,
+          icon: info.icon,
+          hi: Math.round(data.daily.temperature_2m_max[i]),
+          lo: Math.round(data.daily.temperature_2m_min[i]),
+          cond: info.cond,
+          rain: `${data.daily.precipitation_probability_max[i] ?? 0}%`,
+          hum: `${curHum}%`,
+          wind: `${Math.round(data.daily.wind_speed_10m_max[i])} km/h ${degToCompass(data.daily.wind_direction_10m_dominant[i])}`,
+          uv: Math.round(data.daily.uv_index_max[i] ?? 5)
+        };
+      });
+
+      renderWeatherGraphAndCards(rolledWeek);
+    } catch (e) {
+      // Keeps offline fallback cleanly if disconnected
+    }
+  }
+  loadLivePenrithWeather();
+
+  function setSolarMode(modeName, totalKw, batteryPct, gridFlow, btn) {
+    document.querySelectorAll('.solar-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('powerPill').textContent = modeName + ' • ' + totalKw;
+    document.getElementById('solarLiveBadge').textContent = totalKw + ' Active';
+    document.getElementById('solarOutputVal').textContent = totalKw;
+    document.getElementById('batteryVal').textContent = batteryPct;
+    document.getElementById('gridFlowVal').textContent = gridFlow;
+  }
+
+  let currentTemp = 21;
+  const hvacModes = ['Auto', 'Heat', 'Cool', 'Eco', 'Off'];
+  let currentHvacMode = 'Auto';
+
+  function setHvacMode(mode) {
+    currentHvacMode = mode;
+    const pill = document.getElementById('hvacMode');
+    const status = document.getElementById('hvacStatusText');
+    pill.setAttribute('data-mode', mode);
+    if (mode === 'Auto') {
+      pill.textContent = 'Heat / Auto';
+      status.textContent = 'Heat / Auto active • Humidity 51% • AQI 14';
+    } else if (mode === 'Heat') {
+      pill.textContent = 'Heat On';
+      status.textContent = 'Radiant Heating to ' + currentTemp + '°C • Humidity 51%';
+    } else if (mode === 'Cool') {
+      pill.textContent = 'Cool A/C';
+      status.textContent = 'Chilled Air to ' + currentTemp + '°C • Humidity 46%';
+    } else if (mode === 'Eco') {
+      pill.textContent = 'Eco Fan';
+      status.textContent = 'Low-draw circulation • Solar optimized';
+    } else {
+      pill.textContent = 'HVAC Off';
+      status.textContent = 'System standby • Natural ventilation';
+    }
+    document.querySelectorAll('.mode-chip').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-m') === mode);
+    });
+  }
+
+  function cycleHvacMode() {
+    const idx = hvacModes.indexOf(currentHvacMode);
+    setHvacMode(hvacModes[(idx + 1) % hvacModes.length]);
+  }
+
+  function changeTemp(delta) {
+    currentTemp = Math.min(28, Math.max(15, currentTemp + delta));
+    document.getElementById('tempVal').textContent = currentTemp;
+    if (currentHvacMode === 'Off') setHvacMode('Auto');
+    else setHvacMode(currentHvacMode);
+  }
+
+  function updateLights() {
+    const v1 = +document.getElementById('l1').value;
+    const v2 = +document.getElementById('l2').value;
+    const v3 = +document.getElementById('l3').value;
+    document.getElementById('l1Val').textContent = v1 + '%';
+    document.getElementById('l2Val').textContent = v2 + '%';
+    document.getElementById('l3Val').textContent = v3 + '%';
+    document.getElementById('lightSummary').textContent = Math.round((v1 + v2 + v3) / 3) + '% Avg';
+  }
+
+  function toggleLock(btn) {
+    const isLocked = btn.classList.contains('locked');
+    btn.classList.toggle('locked', !isLocked);
+    btn.classList.toggle('unlocked', isLocked);
+    btn.textContent = isLocked ? 'Unlocked' : 'Locked';
+  }
+
+  function applyScene(scene, el) {
+    document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    const presets = {
+      sunset: { temp: 21, l1: 85, l2: 75, l3: 74, sec: 'Armed Home', hvac: 'Auto' },
+      night:  { temp: 19, l1: 25, l2: 20, l3: 40, sec: 'Armed Night', hvac: 'Heat' },
+      focus:  { temp: 20, l1: 100, l2: 95, l3: 50, sec: 'Armed Home', hvac: 'Cool' },
+      away:   { temp: 17, l1: 0, l2: 0, l3: 15, sec: 'Armed Away', hvac: 'Eco' }
+    };
+    const p = presets[scene];
+    currentTemp = p.temp;
+    document.getElementById('tempVal').textContent = currentTemp;
+    document.getElementById('l1').value = p.l1;
+    document.getElementById('l2').value = p.l2;
+    document.getElementById('l3').value = p.l3;
+    document.getElementById('securityState').textContent = p.sec;
+    setHvacMode(p.hvac);
+    updateLights();
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
+    document.getElementById('themeLabel').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+  }
+
+  const audioEl = document.getElementById('bgMusicPlayer');
+  const musicBtn = document.getElementById('musicToggleBtn');
+  const musicLabel = document.getElementById('musicLabel');
+  let isMusicOn = false;
+
+  function toggleMusic() {
+    isMusicOn = !isMusicOn;
+    musicBtn.classList.toggle('active', isMusicOn);
+    musicLabel.textContent = isMusicOn ? 'Music On' : 'Music Off';
+    if (isMusicOn) {
+      audioEl.play().catch(() => {});
+    } else {
+      audioEl.pause();
+    }
+  }
+  let glowEnabled = true;
+  let glowMusicSync = true;
+  let glowCustomColor = false;
+  let glowThickness = 35;
+  let glowRGB = { r: 245, g: 158, b: 11 };
+  let audioCtx, analyser, dataArray, syncRaf;
+
+  function applyGlowVisual(intensity = 1) {
+    const el = document.getElementById('screenBorderGlow');
+    const circle = document.getElementById('glowColorCircle');
+    const hex = '#' + [glowRGB.r, glowRGB.g, glowRGB.b].map(x => x.toString(16).padStart(2, '0')).join('');
+    circle.style.background = hex;
+    circle.style.boxShadow = '0 0 8px ' + hex;
+    document.getElementById('glowColorWheel').value = hex;
+    document.getElementById('glowR').value = glowRGB.r; document.getElementById('glowRVal').textContent = glowRGB.r;
+    document.getElementById('glowG').value = glowRGB.g; document.getElementById('glowGVal').textContent = glowRGB.g;
+    document.getElementById('glowB').value = glowRGB.b; document.getElementById('glowBVal').textContent = glowRGB.b;
+
+    if (!glowEnabled) {
+      el.style.opacity = '0';
+      return;
+    }
+    el.style.opacity = '1';
+    const scale = glowThickness / 35;
+    const a1 = Math.min(0.95, Math.max(0.10, 0.48 * intensity)).toFixed(2);
+    const a2 = Math.min(0.60, Math.max(0.04, 0.18 * intensity)).toFixed(2);
+    const blur1 = Math.max(6, Math.round((14 + 10 * intensity) * scale));
+    const spread1 = Math.max(1, Math.round(3 * scale));
+    const blur2 = Math.max(14, Math.round((34 + 22 * intensity) * scale));
+    const spread2 = Math.max(2, Math.round(7 * scale));
+    el.style.boxShadow = 'inset 0 0 ' + blur1 + 'px ' + spread1 + 'px rgba(' + glowRGB.r + ',' + glowRGB.g + ',' + glowRGB.b + ',' + a1 + '), inset 0 0 ' + blur2 + 'px ' + spread2 + 'px rgba(' + glowRGB.r + ',' + glowRGB.g + ',' + glowRGB.b + ',' + a2 + ')';
+  }
+
+  function setGlowThickness(val) {
+    glowThickness = +val;
+    document.getElementById('glowThicknessVal').textContent = glowThickness + '%';
+    applyGlowVisual(1);
+  }
+
+  function syncDefaultThemeGlow() {
+    if (glowCustomColor) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    glowRGB = isLight ? { r: 217, g: 119, b: 6 } : { r: 245, g: 158, b: 11 };
+    applyGlowVisual(1);
+  }
+
+  function toggleGlowPopover() {
+    document.getElementById('glowPopover').classList.toggle('open');
+  }
+
+  function toggleBorderGlowEnabled() {
+    glowEnabled = !glowEnabled;
+    const btn = document.getElementById('glowMasterToggle');
+    btn.textContent = glowEnabled ? 'On' : 'Off';
+    btn.classList.toggle('locked', glowEnabled);
+    btn.classList.toggle('unlocked', !glowEnabled);
+    applyGlowVisual(1);
+  }
+
+  function toggleMusicSync() {
+    glowMusicSync = !glowMusicSync;
+    const btn = document.getElementById('glowSyncToggle');
+    btn.textContent = glowMusicSync ? 'On' : 'Off';
+    btn.classList.toggle('locked', glowMusicSync);
+    btn.classList.toggle('unlocked', !glowMusicSync);
+    if (!glowMusicSync) applyGlowVisual(1);
+  }
+
+  function setGlowFromHex(hex) {
+    glowCustomColor = true;
+    glowRGB = {
+      r: parseInt(hex.slice(1, 3), 16),
+      g: parseInt(hex.slice(3, 5), 16),
+      b: parseInt(hex.slice(5, 7), 16)
+    };
+    applyGlowVisual(1);
+  }
+
+  function setGlowFromSliders() {
+    glowCustomColor = true;
+    glowRGB = {
+      r: +document.getElementById('glowR').value,
+      g: +document.getElementById('glowG').value,
+      b: +document.getElementById('glowB').value
+    };
+    applyGlowVisual(1);
+  }
+
+  function startAudioReactiveGlow() {
+    const audio = document.getElementById('bgMusicPlayer');
+    if (!audio) return;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      const src = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      src.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    function tick() {
+      if (!audio.paused && glowEnabled && glowMusicSync && analyser) {
+        analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for (let i = 0; i < 16; i++) sum += dataArray[i];
+        const avg = sum / 16 / 255;
+        applyGlowVisual(0.25 + avg * 1.65);
+      } else if (glowEnabled) {
+        applyGlowVisual(1);
+      }
+      syncRaf = requestAnimationFrame(tick);
+    }
+    cancelAnimationFrame(syncRaf);
+    tick();
+  }
+
+  const origToggleTheme = window.toggleTheme;
+  window.toggleTheme = function() {
+    if (typeof origToggleTheme === 'function') origToggleTheme();
+    syncDefaultThemeGlow();
+  };
+
+  const origToggleMusic = window.toggleMusic;
+  window.toggleMusic = function() {
+    if (typeof origToggleMusic === 'function') origToggleMusic();
+    startAudioReactiveGlow();
+  };
+
+  syncDefaultThemeGlow();
+</script>
+  <div id="screenBorderGlow"></div>
+  <div class="glow-popover" id="glowPopover">
+    <div class="glow-row">
+      <span>Border Glow</span>
+      <button type="button" class="toggle-pill locked" id="glowMasterToggle" onclick="toggleBorderGlowEnabled()">On</button>
+    </div>
+    <div class="glow-row">
+      <span>Music Beat Sync</span>
+      <button type="button" class="toggle-pill locked" id="glowSyncToggle" onclick="toggleMusicSync()">On</button>
+    </div>
+    <div class="glow-slider-line">
+      <span>Thickness</span>
+      <input type="range" id="glowThickness" min="10" max="100" value="35" oninput="setGlowThickness(this.value)" />
+      <span id="glowThicknessVal">35%</span>
+    </div>
+    <div class="glow-row">
+      <span>Color Wheel</span>
+      <input type="color" class="glow-wheel" id="glowColorWheel" value="#f59e0b" oninput="setGlowFromHex(this.value)" />
+    </div>
+    <div class="glow-sliders">
+      <div class="glow-rgb-line"><span>R</span><input type="range" id="glowR" min="0" max="255" value="245" oninput="setGlowFromSliders()" /><span id="glowRVal">245</span></div>
+      <div class="glow-rgb-line"><span>G</span><input type="range" id="glowG" min="0" max="255" value="158" oninput="setGlowFromSliders()" /><span id="glowGVal">158</span></div>
+      <div class="glow-rgb-line"><span>B</span><input type="range" id="glowB" min="0" max="255" value="11" oninput="setGlowFromSliders()" /><span id="glowBVal">11</span></div>
+    </div>
+  </div>
+</body>
+</html>
+
